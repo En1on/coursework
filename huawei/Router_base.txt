@@ -1,0 +1,56 @@
+system-view
+sysname Router
+interface GigabitEthernet0/0/1
+ ip address 192.168.204.1 255.255.255.252
+ quit
+interface GigabitEthernet0/0/0
+ ip address 198.18.0.1 255.255.255.252
+ quit
+ip route-static 0.0.0.0 0.0.0.0 198.18.0.2
+dhcp enable
+ip pool GUEST-F1
+ network 192.168.105.0 mask 255.255.255.0
+ gateway-list 192.168.105.254
+ dns-list 192.168.100.10
+ quit
+interface GigabitEthernet0/0/2.105
+ dot1q termination vid 105
+ ip address 192.168.105.254 255.255.255.0
+ arp broadcast enable
+ dhcp select global
+ quit
+ip pool GUEST-F2
+ network 192.168.106.0 mask 255.255.255.0
+ gateway-list 192.168.106.254
+ dns-list 192.168.100.10
+ quit
+interface GigabitEthernet0/0/2.106
+ dot1q termination vid 106
+ ip address 192.168.106.254 255.255.255.0
+ arp broadcast enable
+ dhcp select global
+ quit
+ip pool GUEST-F3
+ network 192.168.107.0 mask 255.255.255.0
+ gateway-list 192.168.107.254
+ dns-list 192.168.100.10
+ quit
+interface GigabitEthernet0/0/2.107
+ dot1q termination vid 107
+ ip address 192.168.107.254 255.255.255.0
+ arp broadcast enable
+ dhcp select global
+ quit
+ospf 1 router-id 10.255.0.4
+ silent-interface GigabitEthernet0/0/2.105
+ silent-interface GigabitEthernet0/0/2.106
+ silent-interface GigabitEthernet0/0/2.107
+ default-route-advertise
+ area 0.0.0.0
+  network 192.168.204.0 0.0.0.3
+  network 192.168.105.0 0.0.0.255
+  network 192.168.106.0 0.0.0.255
+  network 192.168.107.0 0.0.0.255
+ quit
+quit
+return

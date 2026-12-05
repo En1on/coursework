@@ -1,0 +1,34 @@
+Узел 1,Порт 1,Узел 2,Порт 2,Режим
+F1-ACC1,1,DNS1,ens3,access 100
+F1-ACC1,2,FILES1,ens3,access 100
+F1-ACC1,3,NMS1,ens3,access 100
+F1-ACC1,4,F1-AP1,uplink,"trunk 105,205; PVID 205"
+F1-ACC1,5,PRINT1,LAN,access 100
+F1-ACC1,8,CORE1,1,"trunk 1,100,105,205"
+F2-ACC1,1,PC-A1,ens3,access 102
+F2-ACC1,2,PC-A2,ens3,access 102
+F2-ACC1,3,PC-D,ens3,access 101
+F2-ACC1,4,ADMIN,ens3,access 2
+F2-ACC1,5,F2-AP1,uplink,"trunk 106,206; PVID 206"
+F2-ACC1,8,F2-AGG1,5,"Eth-Trunk1: 2,101,102,106,206"
+F2-ACC1,7,F2-AGG1,6,Eth-Trunk1: второй участник
+F3-ACC1,1,PC-M,ens3,access 103
+F3-ACC1,2,PC-R,ens3,access 104
+F3-ACC1,5,F3-AP1,uplink,"trunk 107,207; PVID 207"
+F3-ACC1,8,F3-AGG1,5,"trunk 3,103,104,107,207"
+CORE1,2,F2-AGG1,1,"trunk 106,201"
+CORE1,3,F3-AGG1,1,"trunk 107,202"
+F2-AGG1,2,F3-AGG1,2,access 203
+CORE1,4,AC,1,access 205
+CORE1,5,Router,1,access 204
+CORE1,6,Router,2,"trunk 105,106,107"
+Router,0,VPN-HQ,ens3,198.18.0.0/30
+VPN-HQ,ens4,WAN-OFFICE,1,сегмент 198.51.100.0/24
+ISP1,0,WAN-OFFICE,2,сегмент 198.51.100.0/24
+EXT-SVC,ens3,WAN-OFFICE,3,сегмент 198.51.100.0/24
+REMOTE,ens3,WAN-OFFICE,4,сегмент 198.51.100.0/24
+ISP1,1,VPN-BR,ens4,сегмент 203.0.113.0/24
+VPN-BR,ens3,BR-R1,0,198.18.0.4/30
+BR-R1,1,BR-SW1,8,access VLAN 20 со стороны BR-SW1
+BR-SW1,1,BR-PC1,ens3,access 20
+BR-SW1,2,BR-PC2,ens3,access 20

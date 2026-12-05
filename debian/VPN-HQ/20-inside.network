@@ -1,0 +1,9 @@
+[Match]
+Name=ens3
+
+[Network]
+Address=198.18.0.2/30
+
+[Route]
+Destination=192.168.0.0/16
+Gateway=198.18.0.1

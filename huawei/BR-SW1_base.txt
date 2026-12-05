@@ -1,0 +1,17 @@
+system-view
+sysname BR-SW1
+vlan batch 20
+stp mode rstp
+interface GigabitEthernet0/0/1
+ port link-type access
+ port default vlan 20
+ quit
+interface GigabitEthernet0/0/2
+ port link-type access
+ port default vlan 20
+ quit
+interface GigabitEthernet0/0/8
+ port link-type access
+ port default vlan 20
+ quit
+return

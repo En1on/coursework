@@ -1,0 +1,6 @@
+[Match]
+Name=ens4
+
+[Network]
+Address=198.51.100.1/24
+Gateway=198.51.100.254

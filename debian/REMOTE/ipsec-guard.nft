@@ -1,0 +1,13 @@
+# Candidate; only FILES1 SFTP may use the protected office range.
+table inet course_remote_vpn {
+ chain output {
+  type filter hook output priority -10; policy accept;
+  ip daddr 192.168.100.11 ipsec out reqid 30 tcp dport 22 counter accept
+  ip daddr 192.168.0.0/16 counter drop
+ }
+ chain input {
+  type filter hook input priority -10; policy accept;
+  ip saddr 192.168.100.11 ipsec in reqid 30 tcp sport 22 ct state established counter accept
+  ip saddr 192.168.0.0/16 counter drop
+ }
+}

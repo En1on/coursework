@@ -1,0 +1,8 @@
+$ORIGIN 168.192.in-addr.arpa.
+$TTL 300
+@ IN SOA dns.office.test. hostmaster.office.test. (
+    2026092001 3600 600 86400 300 )
+  IN NS dns.office.test.
+10.100 IN PTR dns.office.test.
+11.100 IN PTR files.office.test.
+12.100 IN PTR monitor.office.test.

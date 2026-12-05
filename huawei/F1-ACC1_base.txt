@@ -1,0 +1,48 @@
+system-view
+sysname F1-ACC1
+vlan batch 1 100 105 205
+stp mode rstp
+interface Vlanif1
+ ip address 192.168.1.1 255.255.255.0
+ quit
+interface GigabitEthernet0/0/1
+ port link-type access
+ port default vlan 100
+ quit
+interface GigabitEthernet0/0/1
+ stp edged-port enable
+ quit
+interface GigabitEthernet0/0/2
+ port link-type access
+ port default vlan 100
+ quit
+interface GigabitEthernet0/0/2
+ stp edged-port enable
+ quit
+interface GigabitEthernet0/0/3
+ port link-type access
+ port default vlan 100
+ quit
+interface GigabitEthernet0/0/3
+ stp edged-port enable
+ quit
+interface GigabitEthernet0/0/5
+ port link-type access
+ port default vlan 100
+ quit
+interface GigabitEthernet0/0/5
+ stp edged-port enable
+ quit
+interface GigabitEthernet0/0/4
+ port link-type trunk
+ port trunk allow-pass vlan 105 205
+ quit
+interface GigabitEthernet0/0/4
+ port trunk pvid vlan 205
+ quit
+interface GigabitEthernet0/0/8
+ port link-type trunk
+ port trunk allow-pass vlan 1 100 105 205
+ quit
+ip route-static 0.0.0.0 0.0.0.0 192.168.1.254
+return

@@ -1,0 +1,15 @@
+# Кандидат: фильтрация филиала на Huawei AR. IPsec — examples/debian/VPN-BR и VPN-HQ.
+system-view
+acl number 3001
+ rule 10 permit udp source 10.200.20.0 0.0.0.31 destination 192.168.100.10 0 destination-port eq 53
+ rule 15 permit tcp source 10.200.20.0 0.0.0.31 destination 192.168.100.10 0 destination-port eq 53
+ rule 20 permit udp source 10.200.20.0 0.0.0.31 destination 192.168.100.12 0 destination-port eq 123
+ rule 25 permit tcp source 10.200.20.0 0.0.0.31 destination 192.168.100.11 0 destination-port eq 22
+ rule 35 permit icmp source 10.200.20.0 0.0.0.31 destination 10.200.20.1 0
+ rule 100 deny ip
+ quit
+interface GigabitEthernet0/0/1
+ traffic-filter inbound acl 3001
+ quit
+return
+

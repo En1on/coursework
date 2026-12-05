@@ -1,0 +1,10 @@
+system-view
+sysname ISP1
+interface GigabitEthernet0/0/0
+ ip address 198.51.100.254 255.255.255.0
+ quit
+interface GigabitEthernet0/0/1
+ ip address 203.0.113.254 255.255.255.0
+ quit
+ip route-static 198.18.0.0 255.255.255.252 198.51.100.1
+return

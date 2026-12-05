@@ -1,0 +1,8 @@
+[Match]
+Name=ens3
+
+[Network]
+Address=198.51.100.10/24
+Gateway=198.51.100.254
+LinkLocalAddressing=no
+IPv6AcceptRA=no

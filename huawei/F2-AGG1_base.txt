@@ -1,0 +1,87 @@
+system-view
+sysname F2-AGG1
+vlan batch 2 101 102 106 201 203 206
+dhcp enable
+stp mode rstp
+stp root primary
+interface Vlanif2
+ ip address 192.168.2.254 255.255.255.0
+ quit
+interface Vlanif101
+ ip address 192.168.101.254 255.255.255.0
+ quit
+ip pool DIRECTOR-F2
+ network 192.168.101.0 mask 255.255.255.0
+ gateway-list 192.168.101.254
+ dns-list 192.168.100.10
+ excluded-ip-address 192.168.101.1 192.168.101.19
+ quit
+interface Vlanif101
+ dhcp select global
+ quit
+interface Vlanif102
+ ip address 192.168.102.254 255.255.255.0
+ quit
+ip pool ADMIN-F2
+ network 192.168.102.0 mask 255.255.255.0
+ gateway-list 192.168.102.254
+ dns-list 192.168.100.10
+ excluded-ip-address 192.168.102.1 192.168.102.19
+ quit
+interface Vlanif102
+ dhcp select global
+ quit
+interface Vlanif206
+ ip address 192.168.206.254 255.255.255.0
+ quit
+ip pool AP-F2
+ network 192.168.206.0 mask 255.255.255.0
+ gateway-list 192.168.206.254
+ dns-list 192.168.100.10
+ option 43 sub-option 3 ascii 192.168.205.253
+ quit
+interface Vlanif206
+ dhcp select global
+ quit
+interface GigabitEthernet0/0/1
+ port link-type trunk
+ port trunk allow-pass vlan 106 201
+ quit
+interface Vlanif201
+ ip address 192.168.201.2 255.255.255.252
+ ospf cost 10
+ quit
+interface GigabitEthernet0/0/2
+ port link-type access
+ port default vlan 203
+ quit
+interface Vlanif203
+ ip address 192.168.203.1 255.255.255.252
+ ospf cost 10
+ quit
+interface Eth-Trunk1
+ mode lacp-static
+ port link-type trunk
+ port trunk allow-pass vlan 2 101 102 106 206
+ quit
+interface GigabitEthernet0/0/5
+ eth-trunk 1
+ quit
+interface GigabitEthernet0/0/6
+ eth-trunk 1
+ quit
+ospf 1 router-id 10.255.0.2
+ silent-interface Vlanif2
+ silent-interface Vlanif101
+ silent-interface Vlanif102
+ silent-interface Vlanif206
+ area 0.0.0.0
+  network 192.168.2.0 0.0.0.255
+  network 192.168.101.0 0.0.0.255
+  network 192.168.102.0 0.0.0.255
+  network 192.168.206.0 0.0.0.255
+  network 192.168.201.0 0.0.0.3
+  network 192.168.203.0 0.0.0.3
+ quit
+quit
+return

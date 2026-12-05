@@ -1,0 +1,7 @@
+# Удаленный IPsec завершается на VPN-HQ, не на Huawei.
+# Явное исключение AR NAT для ответов FILES1 удаленному клиенту:
+system-view
+acl number 3100
+ rule 6 deny ip source 192.168.100.11 0 destination 198.51.100.20 0
+ quit
+return

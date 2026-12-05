@@ -1,0 +1,74 @@
+system-view
+sysname CORE1
+vlan batch 1 100 105 106 107 201 202 204 205
+dhcp enable
+stp mode rstp
+stp root primary
+interface Vlanif1
+ ip address 192.168.1.254 255.255.255.0
+ quit
+interface Vlanif100
+ ip address 192.168.100.254 255.255.255.0
+ quit
+interface Vlanif205
+ ip address 192.168.205.254 255.255.255.0
+ quit
+ip pool AP-F1
+ network 192.168.205.0 mask 255.255.255.0
+ gateway-list 192.168.205.254
+ dns-list 192.168.100.10
+ excluded-ip-address 192.168.205.253
+ quit
+interface Vlanif205
+ dhcp select global
+ quit
+interface GigabitEthernet0/0/2
+ port link-type trunk
+ port trunk allow-pass vlan 106 201
+ quit
+interface Vlanif201
+ ip address 192.168.201.1 255.255.255.252
+ ospf cost 10
+ quit
+interface GigabitEthernet0/0/3
+ port link-type trunk
+ port trunk allow-pass vlan 107 202
+ quit
+interface Vlanif202
+ ip address 192.168.202.1 255.255.255.252
+ ospf cost 10
+ quit
+interface GigabitEthernet0/0/5
+ port link-type access
+ port default vlan 204
+ quit
+interface Vlanif204
+ ip address 192.168.204.2 255.255.255.252
+ ospf cost 10
+ quit
+interface GigabitEthernet0/0/1
+ port link-type trunk
+ port trunk allow-pass vlan 1 100 105 205
+ quit
+interface GigabitEthernet0/0/4
+ port link-type access
+ port default vlan 205
+ quit
+interface GigabitEthernet0/0/6
+ port link-type trunk
+ port trunk allow-pass vlan 105 106 107
+ quit
+ospf 1 router-id 10.255.0.1
+ silent-interface Vlanif1
+ silent-interface Vlanif100
+ silent-interface Vlanif205
+ area 0.0.0.0
+  network 192.168.1.0 0.0.0.255
+  network 192.168.100.0 0.0.0.255
+  network 192.168.205.0 0.0.0.255
+  network 192.168.201.0 0.0.0.3
+  network 192.168.202.0 0.0.0.3
+  network 192.168.204.0 0.0.0.3
+ quit
+quit
+return

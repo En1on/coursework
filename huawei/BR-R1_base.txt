@@ -1,0 +1,10 @@
+system-view
+sysname BR-R1
+interface GigabitEthernet0/0/0
+ ip address 198.18.0.5 255.255.255.252
+ quit
+interface GigabitEthernet0/0/1
+ ip address 10.200.20.1 255.255.255.224
+ quit
+ip route-static 0.0.0.0 0.0.0.0 198.18.0.6
+return

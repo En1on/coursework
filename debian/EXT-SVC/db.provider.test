@@ -1,0 +1,7 @@
+$ORIGIN provider.test.
+$TTL 300
+@ IN SOA ns.provider.test. hostmaster.provider.test. (
+  2026092001 3600 600 86400 300 )
+  IN NS ns.provider.test.
+ns IN A 198.51.100.10
+probe IN A 198.51.100.10

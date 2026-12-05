@@ -1,0 +1,36 @@
+connections {
+    files {
+        version = 2
+        local_addrs = 198.51.100.1
+        remote_addrs = 198.51.100.20
+        proposals = aes256-sha256-prfsha256-modp2048
+        mobike = no
+        local {
+            auth = psk
+            id = 198.51.100.1
+        }
+        remote {
+            auth = psk
+            id = 198.51.100.20
+        }
+        children {
+            files {
+                local_ts = 192.168.100.11/32
+                remote_ts = 198.51.100.20/32
+                esp_proposals = aes256-sha256
+                reqid = 30
+                start_action = trap
+                dpd_action = trap
+                rekey_time = 50m
+                life_time = 60m
+            }
+        }
+    }
+}
+secrets {
+    ike-files {
+        id-1 = 198.51.100.1
+        id-2 = 198.51.100.20
+        secret = "<СЕКРЕТ_УДАЛЕННОГО_КЛИЕНТА>"
+    }
+}

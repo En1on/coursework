@@ -1,0 +1,19 @@
+[Unit]
+Description=Enable laboratory forwarding only with loaded IPsec guard
+BindsTo=nftables.service
+After=nftables.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStartPre=/usr/sbin/sysctl -w net.ipv4.ip_forward=0
+ExecStartPre=/usr/sbin/nft list chain inet course_vpn forward
+ExecStartPre=/usr/sbin/sysctl -w net.ipv4.conf.all.send_redirects=0 net.ipv4.conf.default.send_redirects=0 net.ipv4.conf.ens3.send_redirects=0 net.ipv4.conf.ens4.send_redirects=0 net.ipv4.conf.all.rp_filter=0 net.ipv4.conf.default.rp_filter=0 net.ipv4.conf.ens3.rp_filter=0 net.ipv4.conf.ens4.rp_filter=0
+ExecStart=/usr/sbin/sysctl -w net.ipv4.ip_forward=1
+# Changing ip_forward resets IPv4 defaults; reapply interface parameters.
+ExecStart=/usr/sbin/sysctl -w net.ipv4.conf.all.send_redirects=0 net.ipv4.conf.default.send_redirects=0 net.ipv4.conf.ens3.send_redirects=0 net.ipv4.conf.ens4.send_redirects=0 net.ipv4.conf.all.rp_filter=0 net.ipv4.conf.default.rp_filter=0 net.ipv4.conf.ens3.rp_filter=0 net.ipv4.conf.ens4.rp_filter=0
+ExecStop=/usr/sbin/sysctl -w net.ipv4.ip_forward=0
+ExecStopPost=/usr/sbin/sysctl -w net.ipv4.ip_forward=0
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,116 @@
+# Фрагменты применяются по объяснениям одноименной главы.
+system-view
+sysname Router
+interface GigabitEthernet0/0/1
+ ip address 192.168.204.1 255.255.255.252
+ quit
+interface GigabitEthernet0/0/0
+ ip address 198.18.0.1 255.255.255.252
+ quit
+ip route-static 0.0.0.0 0.0.0.0 198.18.0.2
+return
+
+system-view
+ospf 1 router-id 10.255.0.4
+ default-route-advertise
+ area 0.0.0.0
+  network 192.168.204.0 0.0.0.3
+ quit
+quit
+return
+
+system-view
+acl number 3100
+ rule 5 deny ip source 192.168.0.0 0.0.255.255 destination 10.200.20.0 0.0.0.31
+ rule 6 deny ip source 192.168.100.11 0 destination 198.51.100.20 0
+ rule 10 permit ip source 192.168.105.0 0.0.0.255
+ rule 20 permit ip source 192.168.106.0 0.0.0.255
+ rule 30 permit ip source 192.168.107.0 0.0.0.255
+ rule 40 permit ip source 192.168.100.10 0
+ quit
+interface GigabitEthernet0/0/0
+ nat outbound 3100
+ quit
+return
+
+system-view
+acl number 3000
+ rule 5 permit udp source 0.0.0.0 0 source-port eq 68 destination 255.255.255.255 0 destination-port eq 67
+ rule 10 permit udp source 192.168.105.0 0.0.0.255 source-port eq 68 destination 192.168.105.254 0 destination-port eq 67
+ rule 15 permit udp source 192.168.105.0 0.0.0.255 source-port eq 68 destination 255.255.255.255 0 destination-port eq 67
+ rule 20 permit udp source 192.168.105.0 0.0.0.255 destination 192.168.100.10 0 destination-port eq 53
+ rule 25 permit tcp source 192.168.105.0 0.0.0.255 destination 192.168.100.10 0 destination-port eq 53
+ rule 30 permit udp source 192.168.105.0 0.0.0.255 destination 192.168.100.12 0 destination-port eq 123
+ rule 40 deny ip source 192.168.105.0 0.0.0.255 destination 192.168.0.0 0.0.255.255
+ rule 45 deny ip source 192.168.105.0 0.0.0.255 destination 10.0.0.0 0.255.255.255
+ rule 50 deny ip source 192.168.105.0 0.0.0.255 destination 172.16.0.0 0.15.255.255
+ rule 60 permit tcp source 192.168.105.0 0.0.0.255 destination 198.51.100.10 0 destination-port eq 9000
+ rule 65 permit icmp source 192.168.105.0 0.0.0.255 destination 198.51.100.10 0
+ rule 100 deny ip
+ quit
+interface GigabitEthernet0/0/2.105
+ traffic-filter inbound acl 3000
+ quit
+return
+
+system-view
+rsa local-key-pair create
+stelnet server enable
+aaa
+ local-user netadmin password irreversible-cipher <ВАШ_ПАРОЛЬ>
+ local-user netadmin privilege level 15
+ local-user netadmin service-type ssh
+ quit
+ssh user netadmin authentication-type password
+ssh user netadmin service-type stelnet
+acl number 2001
+ rule 5 permit source 192.168.2.10 0
+ rule 10 deny
+ quit
+user-interface vty 0 4
+ authentication-mode aaa
+ protocol inbound ssh
+ acl 2001 inbound
+ quit
+return
+
+
+system-view
+acl number 3002
+ rule 5 permit udp source 0.0.0.0 0 source-port eq 68 destination 255.255.255.255 0 destination-port eq 67
+ rule 10 permit udp source 192.168.106.0 0.0.0.255 source-port eq 68 destination 192.168.106.254 0 destination-port eq 67
+ rule 15 permit udp source 192.168.106.0 0.0.0.255 source-port eq 68 destination 255.255.255.255 0 destination-port eq 67
+ rule 20 permit udp source 192.168.106.0 0.0.0.255 destination 192.168.100.10 0 destination-port eq 53
+ rule 25 permit tcp source 192.168.106.0 0.0.0.255 destination 192.168.100.10 0 destination-port eq 53
+ rule 30 permit udp source 192.168.106.0 0.0.0.255 destination 192.168.100.12 0 destination-port eq 123
+ rule 40 deny ip source 192.168.106.0 0.0.0.255 destination 192.168.0.0 0.0.255.255
+ rule 45 deny ip source 192.168.106.0 0.0.0.255 destination 10.0.0.0 0.255.255.255
+ rule 50 deny ip source 192.168.106.0 0.0.0.255 destination 172.16.0.0 0.15.255.255
+ rule 60 permit tcp source 192.168.106.0 0.0.0.255 destination 198.51.100.10 0 destination-port eq 9000
+ rule 65 permit icmp source 192.168.106.0 0.0.0.255 destination 198.51.100.10 0
+ rule 100 deny ip
+ quit
+interface GigabitEthernet0/0/2.106
+ traffic-filter inbound acl 3002
+ quit
+return
+
+system-view
+acl number 3003
+ rule 5 permit udp source 0.0.0.0 0 source-port eq 68 destination 255.255.255.255 0 destination-port eq 67
+ rule 10 permit udp source 192.168.107.0 0.0.0.255 source-port eq 68 destination 192.168.107.254 0 destination-port eq 67
+ rule 15 permit udp source 192.168.107.0 0.0.0.255 source-port eq 68 destination 255.255.255.255 0 destination-port eq 67
+ rule 20 permit udp source 192.168.107.0 0.0.0.255 destination 192.168.100.10 0 destination-port eq 53
+ rule 25 permit tcp source 192.168.107.0 0.0.0.255 destination 192.168.100.10 0 destination-port eq 53
+ rule 30 permit udp source 192.168.107.0 0.0.0.255 destination 192.168.100.12 0 destination-port eq 123
+ rule 40 deny ip source 192.168.107.0 0.0.0.255 destination 192.168.0.0 0.0.255.255
+ rule 45 deny ip source 192.168.107.0 0.0.0.255 destination 10.0.0.0 0.255.255.255
+ rule 50 deny ip source 192.168.107.0 0.0.0.255 destination 172.16.0.0 0.15.255.255
+ rule 60 permit tcp source 192.168.107.0 0.0.0.255 destination 198.51.100.10 0 destination-port eq 9000
+ rule 65 permit icmp source 192.168.107.0 0.0.0.255 destination 198.51.100.10 0
+ rule 100 deny ip
+ quit
+interface GigabitEthernet0/0/2.107
+ traffic-filter inbound acl 3003
+ quit
+return

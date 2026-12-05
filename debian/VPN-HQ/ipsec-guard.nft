@@ -1,0 +1,24 @@
+# Candidate for isolated gateway; no NAT table. Load before forwarding.
+table inet course_vpn {
+ chain forward {
+  type filter hook forward priority -10; policy drop;
+  ip saddr 10.200.20.0/27 ip daddr 192.168.0.0/16 jump from_branch
+  ip saddr 192.168.0.0/16 ip daddr 10.200.20.0/27 ipsec out reqid 29 counter accept
+  ip daddr 10.200.20.0/27 counter drop
+  ip saddr 198.51.100.20 ip daddr 192.168.100.11 ipsec in reqid 30 tcp dport 22 counter accept
+  ip saddr 192.168.100.11 ip daddr 198.51.100.20 ipsec out reqid 30 tcp sport 22 ct state established counter accept
+  ip saddr 198.51.100.20 ip daddr 192.168.0.0/16 counter drop
+  ip saddr 192.168.0.0/16 ip daddr 198.51.100.20 counter drop
+  ip saddr 10.200.20.0/27 counter drop
+  ip daddr 192.168.0.0/16 counter drop
+  ct state established,related counter accept
+  iifname "ens3" oifname "ens4" ip saddr 198.18.0.1 counter accept
+ }
+ chain from_branch {
+  ipsec in reqid 29 ip daddr 192.168.100.10 udp dport 53 counter accept
+  ipsec in reqid 29 ip daddr 192.168.100.10 tcp dport 53 counter accept
+  ipsec in reqid 29 ip daddr 192.168.100.12 udp dport 123 counter accept
+  ipsec in reqid 29 ip daddr 192.168.100.11 tcp dport 22 counter accept
+  counter drop
+ }
+}

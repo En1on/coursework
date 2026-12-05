@@ -1,0 +1,10 @@
+# Candidate; no NAT. Guards precede established/related.
+table inet course_vpn {
+ chain forward {
+  type filter hook forward priority -10; policy drop;
+  ip saddr 10.200.20.0/27 ip daddr 192.168.0.0/16 ipsec out reqid 29 counter accept
+  ip saddr 192.168.0.0/16 ip daddr 10.200.20.0/27 ipsec in reqid 29 counter accept
+  ip saddr 10.200.20.0/27 ip daddr 192.168.0.0/16 counter drop
+  ip saddr 192.168.0.0/16 ip daddr 10.200.20.0/27 counter drop
+ }
+}

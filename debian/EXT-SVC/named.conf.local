@@ -1,0 +1,5 @@
+zone "provider.test" {
+ type primary;
+ file "/etc/bind/db.provider.test";
+ allow-update { none; };
+};

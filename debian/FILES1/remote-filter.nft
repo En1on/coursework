@@ -1,0 +1,7 @@
+table inet course_remote {
+    chain input {
+        type filter hook input priority filter; policy accept;
+        ip saddr 198.51.100.20 tcp dport 22 accept
+        ip saddr 198.51.100.20 drop
+    }
+}

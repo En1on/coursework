@@ -1,0 +1,63 @@
+# Guest105/106/107 gateways and DHCP belong only to Router; see 10_security_wan_fragments.txt.
+# Фрагменты применяются по объяснениям одноименной главы.
+system-view
+vlan batch 105 205
+interface GigabitEthernet0/0/4
+ port link-type trunk
+ port trunk pvid vlan 205
+ port trunk allow-pass vlan 105 205
+ quit
+return
+
+system-view
+dhcp enable
+ip pool AP-F1
+ network 192.168.205.0 mask 255.255.255.0
+ gateway-list 192.168.205.254
+ excluded-ip-address 192.168.205.253
+ quit
+interface Vlanif205
+ ip address 192.168.205.254 255.255.255.0
+ dhcp select global
+ quit
+return
+
+system-view
+sysname AC
+vlan batch 205
+interface GigabitEthernet0/0/1
+ port link-type access
+ port default vlan 205
+ quit
+interface Vlanif205
+ ip address 192.168.205.253 255.255.255.0
+ quit
+ip route-static 0.0.0.0 0.0.0.0 192.168.205.254
+capwap source interface Vlanif205
+return
+
+system-view
+wlan
+ ssid-profile name GUEST
+  ssid OFFICE-GUEST
+ quit
+ security-profile name GUEST
+  security wpa2 psk pass-phrase <ПАРОЛЬ_ГОСТЕВОЙ_СЕТИ> aes
+ quit
+ vap-profile name GUEST
+  forward-mode direct-forward
+  service-vlan vlan-id 105
+  ssid-profile GUEST
+  security-profile GUEST
+ quit
+ ap-group name FLOOR1
+  radio 0
+   vap-profile GUEST wlan 1
+  quit
+  radio 1
+   vap-profile GUEST wlan 1
+  quit
+ quit
+quit
+return
+

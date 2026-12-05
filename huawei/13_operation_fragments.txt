@@ -1,0 +1,30 @@
+# Фрагменты применяются по объяснениям одноименной главы.
+system-view
+ntp-service unicast-server 192.168.100.12
+return
+display ntp-service status
+display clock
+
+system-view
+info-center enable
+info-center loghost 192.168.100.12
+return
+
+system-view
+snmp-agent
+snmp-agent sys-info version v3
+snmp-agent mib-view included COURSE-READ iso
+acl number 2002
+ rule 5 permit source 192.168.100.12 0
+ rule 10 deny
+ quit
+snmp-agent group v3 COURSE privacy read-view COURSE-READ acl 2002
+return
+
+# Создание USM observer выполняет преподаватель по паспорту версии.
+# S5700: SHA-1 + DES (des56), клиент defPrivType DES.
+# AR: SHA-1 + AES-128 (aes128), клиент defPrivType AES.
+# Режим authPriv; группа COURSE и разные секреты auth/privacy.
+# В обследованных образах group/auth/privacy задаются в одной команде USM;
+# раздельная команда privacy-mode отклонялась. Универсального листинга нет.
+# Перед опытом нужен положительный контроль NMS1; создание пользователя не повторять.
