@@ -117,6 +117,7 @@
 
 5. `claude/HQ-AC1_optional.cfg`
    - Явно включён uplink к CORE1.
+   - Добавлены SSH только от NMS, SNMPv3 только от hq-srv, NTP и syslog.
 
 ## Проверки, которые ещё нужно выполнить
 
@@ -146,7 +147,7 @@ display snmp-agent sys-info version
 - Достижимость `192.168.64.1` с HQ-AR1.
 - Реальный адрес EXT-SVC и доступность TCP/9000.
 - Состояние Eth-Trunk и RSTP, соответствие фактической топологии портам в конфигурациях.
-- Поддержку команд на конкретных образах VRP, особенно NTP source-interface, SNMPv3, ACL tcp-flag и subinterface dot1q.
+- Поддержку команд на конкретных образах VRP, особенно NTP source-interface, SNMPv3 на AC6005, ACL tcp-flag и subinterface dot1q.
 
 ### Debian — не изменять, только сверить текущие настройки
 
