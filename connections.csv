@@ -11,7 +11,7 @@ F2-ACC1,3,PC-D,ens3,access 101
 F2-ACC1,4,ADMIN,ens3,access 2
 F2-ACC1,5,F2-AP1,uplink,"trunk 106,206; PVID 206"
 F2-ACC1,8,F2-AGG1,5,"Eth-Trunk1: 2,101,102,106,206"
-F2-ACC1,7,F2-AGG1,6,Eth-Trunk1: второй участник
+F2-ACC1,7,F2-AGG1,6,"Eth-Trunk1: второй участник"
 F3-ACC1,1,PC-M,ens3,access 103
 F3-ACC1,2,PC-R,ens3,access 104
 F3-ACC1,5,F3-AP1,uplink,"trunk 107,207; PVID 207"
@@ -29,6 +29,6 @@ EXT-SVC,ens3,WAN-OFFICE,3,сегмент 198.51.100.0/24
 REMOTE,ens3,WAN-OFFICE,4,сегмент 198.51.100.0/24
 ISP1,1,VPN-BR,ens4,сегмент 203.0.113.0/24
 VPN-BR,ens3,BR-R1,0,198.18.0.4/30
-BR-R1,1,BR-SW1,8,access VLAN 20 со стороны BR-SW1
+BR-R1,1,BR-SW1,8,"trunk 20,99"
 BR-SW1,1,BR-PC1,ens3,access 20
 BR-SW1,2,BR-PC2,ens3,access 20
