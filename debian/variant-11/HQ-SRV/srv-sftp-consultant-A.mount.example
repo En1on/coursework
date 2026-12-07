@@ -1,0 +1,13 @@
+[Unit]
+Description=Bind the real Materials-A directory into the consultant SFTP chroot
+RequiresMountsFor=/srv/materials/A /srv/sftp/consultant
+Before=ssh.service
+
+[Mount]
+What=/srv/materials/A
+Where=/srv/sftp/consultant/A
+Type=none
+Options=bind
+
+[Install]
+WantedBy=multi-user.target

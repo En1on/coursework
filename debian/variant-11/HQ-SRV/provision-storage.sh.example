@@ -1,0 +1,60 @@
+#!/bin/sh
+# Example only. Review group names and real account names before execution.
+# Creates storage/chroot directories and ACLs; it does not create users or passwords.
+set -eu
+
+if [ "$(id -u)" -ne 0 ]; then
+  echo "Run as root after reviewing the filled account names." >&2
+  exit 1
+fi
+
+for cmd in groupadd getent install setfacl; do
+  command -v "$cmd" >/dev/null 2>&1 || {
+    echo "Required command is missing: $cmd" >&2
+    exit 1
+  }
+done
+
+for group in materials-a materials-b materials-a-sftp course-sftp branch-sftp; do
+  getent group "$group" >/dev/null 2>&1 || groupadd --system "$group"
+done
+
+# Main work areas: A and B are writable only by their own workgroup.
+install -d -o root -g materials-a -m 2770 /srv/materials/A
+install -d -o root -g materials-b -m 2770 /srv/materials/B
+setfacl -m g:materials-a:rwx,g:materials-a-sftp:rwx,g:materials-b:---,m::rwx,o::--- /srv/materials/A
+setfacl -d -m g:materials-a:rwx,g:materials-a-sftp:rwx,g:materials-b:---,m::rwx,o::--- /srv/materials/A
+setfacl -m g:materials-b:rwx,g:materials-a:---,g:materials-a-sftp:---,m::rwx,o::--- /srv/materials/B
+setfacl -d -m g:materials-b:rwx,g:materials-a:---,g:materials-a-sftp:---,m::rwx,o::--- /srv/materials/B
+
+# Reference is readable by A and B, but not writable by either group.
+install -d -o root -g root -m 0750 /srv/materials/reference
+setfacl -m g:materials-a:rx,g:materials-b:rx,m::rx,o::--- /srv/materials/reference
+setfacl -d -m g:materials-a:rx,g:materials-b:rx,m::rx,o::--- /srv/materials/reference
+
+# OpenSSH requires the ChrootDirectory and its parents to be root-owned
+# and not writable by group/others. The consultant's /A is bind-mounted
+# from the real A workspace by srv-sftp-consultant-A.mount.
+install -d -o root -g root -m 0755 /srv/sftp/consultant
+install -d -o root -g root -m 0755 /srv/sftp/consultant/A
+install -d -o root -g root -m 0755 /srv/sftp/branch
+install -d -o root -g branch-sftp -m 2770 /srv/sftp/branch/incoming
+
+# Optional membership wiring. Existing users only; this script never creates
+# accounts and never sets passwords. Set these variables after reviewing users.
+if [ -n "${CONSULTANT_USER:-}" ]; then
+  getent passwd "$CONSULTANT_USER" >/dev/null || {
+    echo "CONSULTANT_USER does not exist: $CONSULTANT_USER" >&2
+    exit 1
+  }
+  usermod -aG course-sftp,materials-a-sftp "$CONSULTANT_USER"
+fi
+if [ -n "${BRANCH_USER:-}" ]; then
+  getent passwd "$BRANCH_USER" >/dev/null || {
+    echo "BRANCH_USER does not exist: $BRANCH_USER" >&2
+    exit 1
+  }
+  usermod -aG course-sftp,branch-sftp "$BRANCH_USER"
+fi
+
+echo "Storage and chroot directories prepared. Review ACLs, usernames and mount unit before enabling SSH access."
