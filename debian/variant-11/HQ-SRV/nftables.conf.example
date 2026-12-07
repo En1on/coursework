@@ -1,17 +1,38 @@
 #!/usr/sbin/nft -f
-# Host firewall template. Populate approved source prefixes before activation.
+# Host firewall for HQ-SRV. Template for variant 11 / P03 / S1.
+# Fill A/B, admin, NMS and syslog source prefixes before activation.
 flush ruleset
 table inet filter {
   chain input {
     type filter hook input priority filter; policy drop;
     iifname "lo" accept
     ct state established,related accept
-    ip protocol icmp accept
-    # Add DNS UDP/TCP 53 only from approved resolver clients.
-    # Add SFTP TCP 22 only from the consultant and branch source prefixes.
-    # Add SMB TCP 445 only from approved HQ client VLANs, never Guest/WAN.
-    # Add NTP UDP 123, CUPS TCP 631, SNMP UDP 161 and syslog TCP/UDP 514
-    # only from their individually approved source prefixes.
+
+    # DNS and NTP for approved HQ, branch and Guest clients.
+    ip saddr { 10.111.0.0/16, 10.211.110.0/27 } udp dport { 53, 123 } accept
+    ip saddr { 10.111.0.0/16, 10.211.110.0/27 } tcp dport 53 accept
+
+    # SFTP: branch has its own chroot; consultant .5 is limited to /A by sshd.
+    ip saddr 10.211.110.0/27 tcp dport 22 accept
+    ip saddr 192.168.64.5 tcp dport 22 accept
+
+    # Samba TCP/445: allow only the approved A and B client VLAN prefixes.
+    # Do not replace these with the entire HQ /16, because that would include Guest.
+    # ip saddr { <FILL_GROUP_A_PREFIX>, <FILL_GROUP_B_PREFIX> } tcp dport 445 accept
+
+    # CUPS TCP/631: allow only A/B user prefixes; never Guest or BR.
+    # ip saddr { <FILL_GROUP_A_PREFIX>, <FILL_GROUP_B_PREFIX> } tcp dport 631 accept
+
+    # SNMPv3 UDP/161: allow only the approved NMS source.
+    # ip saddr <FILL_NMS_PREFIX> udp dport 161 accept
+
+    # Syslog TCP/UDP 514: allow only approved network-node management sources.
+    # ip saddr <FILL_SYSLOG_SOURCE_PREFIXES> udp dport 514 accept
+    # ip saddr <FILL_SYSLOG_SOURCE_PREFIXES> tcp dport 514 accept
+
+    # SSH administration and ICMP diagnostics require an explicit admin prefix.
+    # ip saddr <FILL_ADMIN_PREFIX> tcp dport 22 accept
+    # ip saddr <FILL_ADMIN_PREFIX> ip protocol icmp accept
   }
   chain forward { type filter hook forward priority filter; policy drop; }
   chain output { type filter hook output priority filter; policy accept; }
