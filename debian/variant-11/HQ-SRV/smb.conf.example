@@ -1,22 +1,52 @@
 [global]
  server role = standalone server
+ security = user
  map to guest = never
- server min protocol = SMB2
+ restrict anonymous = 2
+ server min protocol = SMB2_10
  disable netbios = yes
  smb ports = 445
+ load printers = no
+ follow symlinks = no
+ wide links = no
+ map acl inherit = yes
+ store dos attributes = yes
 
 [Materials-A]
  path = /srv/materials/A
  browseable = yes
- read only = yes
+ read only = no
  guest ok = no
- valid users = @materials-a-read
+ valid users = @materials-a
+ force group = materials-a
+ inherit permissions = yes
+ create mask = 0660
+ directory mask = 2770
+ hide unreadable = yes
 
 [Materials-B]
  path = /srv/materials/B
  browseable = yes
+ read only = no
+ guest ok = no
+ valid users = @materials-b
+ force group = materials-b
+ inherit permissions = yes
+ create mask = 0660
+ directory mask = 2770
+ hide unreadable = yes
+
+[Reference]
+ path = /srv/materials/reference
+ browseable = yes
  read only = yes
  guest ok = no
- valid users = @materials-b-read
+ valid users = @materials-a @materials-b
+ inherit permissions = yes
+ create mask = 0440
+ directory mask = 0550
+ hide unreadable = yes
 
-# Separate Unix groups and filesystem ACLs are required for A and B.
+# Consultant is deliberately excluded from SMB groups and receives A-only SFTP
+# through a separate Unix group and bind-mounted chroot directory.
+# Branch SFTP is a separate account and is not granted any SMB share.

@@ -9,7 +9,7 @@
 - Старые каталоги debian/DNS1, FILES1, NMS1, REMOTE, VPN-HQ и VPN-BR не изменяются.
 
 ## Состав
-VPN-HQ/VPN-BR — шлюзы IPsec; HQ-SRV — DNS, Samba read-only, SFTP, Chrony, CUPS, SNMPv3, rsyslog/journald; Remote-Client-V11 — отдельный профиль консультанта; scripts — сбор состояния, установка пакетов и статическая проверка.
+VPN-HQ/VPN-BR — шлюзы IPsec; HQ-SRV — DNS, Samba writable A/B and read-only reference, restricted SFTP, Chrony, CUPS, SNMPv3, rsyslog/journald; Remote-Client-V11 — отдельный профиль консультанта; scripts — сбор состояния, установка пакетов и статическая проверка.
 
 ## Порядок
 1. Использовать ранее переданные пользователем результаты проверки ВМ и адреса из inventory; повторно собирать выводы без конкретного противоречия не требуется.
@@ -22,7 +22,7 @@ VPN-HQ/VPN-BR — шлюзы IPsec; HQ-SRV — DNS, Samba read-only, SFTP, Chron
 8. Установить пакеты install-deps.sh. Конфигурации переносить и службы перезапускать вручную после ревизии.
 
 ## S1
-A и B изолированы; обе зоны получают только необходимый доступ к EXT-SVC TCP/9000. Общие материалы read-only. Консультант — SFTP только к A. Филиал — отдельный SFTP-пользователь и отдельный каталог. Guest — только согласованные DNS/NTP и EXT-SVC TCP/9000. HQ-BR использует IPsec. NAT выполняется на Huawei AR, не на Debian VPN.
+A и B изолированы и имеют запись только в собственную область; reference доступен обеим группам только для чтения. Консультант исключён из SMB-групп и получает SFTP только к A через отдельную chroot-область. Филиал — отдельный SFTP-пользователь и каталог. Обе рабочие зоны получают только необходимый доступ к EXT-SVC TCP/9000. Филиал — отдельный SFTP-пользователь и отдельный каталог. Guest — только согласованные DNS/NTP и EXT-SVC TCP/9000. HQ-BR использует IPsec. NAT выполняется на Huawei AR, не на Debian VPN.
 
 ## Сетевой backend
 Сетевые *.network.example не активировать до подтверждения фактического backend (NetworkManager/ifupdown/systemd-networkd), MAC↔NIC mapping, адресов и шлюзов. Не заменять текущую сеть вслепую.
