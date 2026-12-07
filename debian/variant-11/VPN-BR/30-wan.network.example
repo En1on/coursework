@@ -1,0 +1,6 @@
+[Match]
+Name=<FILL_BR_WAN_INTERFACE>
+
+[Network]
+Address=<FILL_BR_WAN_ADDRESS/PREFIX>
+Gateway=<FILL_BR_WAN_GATEWAY>

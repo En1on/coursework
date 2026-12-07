@@ -1,0 +1,8 @@
+#!/usr/sbin/nft -f
+# Template only. Confirm interfaces and selectors before activation.
+flush ruleset
+table inet filter {
+ chain input { type filter hook input priority filter; policy drop; iifname lo accept; ct state established,related accept; ip protocol icmp accept; iifname "<FILL_HQ_WAN_INTERFACE>" udp dport {500,4500} accept; iifname "<FILL_HQ_WAN_INTERFACE>" ip protocol esp accept; }
+ chain forward { type filter hook forward priority filter; policy drop; ct state established,related accept; # Add only approved HQ-BR selectors. }
+ chain output { type filter hook output priority filter; policy accept; }
+}

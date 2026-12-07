@@ -1,0 +1,4 @@
+strongswan-swanctl
+strongswan-charon
+openssh-client
+iproute2

@@ -1,0 +1,4 @@
+# SNMPv3 authPriv only. Create the v3 user locally; do not commit secrets.
+agentAddress udp:<FILL_NMS_INTERFACE>:161
+rouser <FILL_SNMPV3_USER> priv
+# Do not configure v1/v2c community strings.

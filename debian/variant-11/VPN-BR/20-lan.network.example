@@ -1,0 +1,5 @@
+[Match]
+Name=<FILL_BR_LAN_INTERFACE>
+
+[Network]
+Address=<FILL_BR_LAN_ADDRESS/PREFIX>

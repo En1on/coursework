@@ -1,0 +1,14 @@
+Listen localhost:631
+Listen <FILL_PRINT_SERVER_ADDRESS>:631
+Browsing Off
+WebInterface No
+<Location />
+ Order allow,deny
+ Allow from 127.0.0.1
+ Allow from <FILL_APPROVED_PRINT_CLIENT_PREFIX>
+</Location>
+<Location /admin>
+ Order allow,deny
+ Allow from 127.0.0.1
+ Allow from <FILL_ADMIN_PREFIX>
+</Location>

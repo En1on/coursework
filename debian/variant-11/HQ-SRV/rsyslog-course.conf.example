@@ -1,0 +1,9 @@
+module(load="imudp")
+input(type="imudp" port="514" address="<FILL_LOG_INTERFACE>")
+module(load="imtcp")
+input(type="imtcp" port="514" address="<FILL_LOG_INTERFACE>")
+# Restrict sources with host firewall and explicit sender allow-list.
+if ($fromhost-ip != "127.0.0.1") then {
+ action(type="omfile" file="/var/log/remote/remote.log")
+ stop
+}

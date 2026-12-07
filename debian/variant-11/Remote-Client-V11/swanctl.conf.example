@@ -1,0 +1,20 @@
+# Consultant endpoint profile; verify this VM is actually the external REMOTE.
+connections {
+ consultant-to-hq {
+  version=2
+  local_addrs=%any
+  remote_addrs=<FILL_HQ_PUBLIC_VPN_ADDRESS>
+  proposals=aes256-sha256-prfsha256-modp2048
+  local { auth=pubkey; certs=consultant-client-cert.pem; id=<FILL_CONSULTANT_IKE_ID> }
+  remote { auth=pubkey; id=<FILL_HQ_IKE_ID> }
+  children {
+   consultant-files-a {
+    local_ts=dynamic
+    remote_ts=<FILL_CONSULTANT_ALLOWED_A_ENDPOINT>
+    esp_proposals=aes256-sha256
+    start_action=start
+   }
+  }
+ }
+}
+# Keep private key/certificates outside Git. This is separate from site-to-site HQ-BR.

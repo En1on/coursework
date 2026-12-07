@@ -1,0 +1,11 @@
+bind9
+bind9-utils
+samba
+samba-common-bin
+openssh-server
+chrony
+cups
+cups-client
+snmpd
+rsyslog
+nftables

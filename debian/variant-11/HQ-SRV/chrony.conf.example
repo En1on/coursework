@@ -1,0 +1,5 @@
+# Use only the approved and reachable time sources.
+pool <FILL_APPROVED_NTP_POOL> iburst
+allow <FILL_APPROVED_INTERNAL_PREFIX>
+makestep 1.0 3
+rtcsync

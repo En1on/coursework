@@ -1,0 +1,17 @@
+Subsystem sftp internal-sftp
+PermitRootLogin no
+AllowGroups course-sftp
+
+Match User <FILL_CONSULTANT_SFTP_USER>
+ ChrootDirectory /srv/sftp/consultant
+ ForceCommand internal-sftp -d /A
+ AllowTcpForwarding no
+ X11Forwarding no
+ PermitTTY no
+
+Match User <FILL_BRANCH_SFTP_USER>
+ ChrootDirectory /srv/sftp/branch
+ ForceCommand internal-sftp -d /incoming
+ AllowTcpForwarding no
+ X11Forwarding no
+ PermitTTY no
