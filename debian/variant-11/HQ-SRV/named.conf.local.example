@@ -1,6 +1,6 @@
-zone "<FILL_INTERNAL_ZONE>" {
+zone "v11.test" {
  type master;
- file "/etc/bind/db.<FILL_INTERNAL_ZONE>";
- allow-query { <FILL_APPROVED_CLIENT_PREFIXES>; };
+ file "/etc/bind/db.v11.test";
+ allow-query { 10.111.0.0/16; 10.211.110.0/27; 192.168.64.5; };
  allow-transfer { none; };
 };

@@ -1,0 +1,22 @@
+$TTL 3600
+@ IN SOA hq-srv.v11.test. hostmaster.v11.test. (
+ 2026120701 ; serial — increment after every zone change
+ 3600       ; refresh
+ 900        ; retry
+ 604800     ; expire
+ 300        ; negative cache TTL
+)
+
+@ IN NS hq-srv.v11.test.
+
+; HQ service addresses reported for the current UTM environment.
+hq-srv          IN A 10.111.10.2
+hq-srv-shared   IN A 192.168.64.3
+vpn-hq          IN A 10.111.10.1
+vpn-hq-shared   IN A 192.168.64.8
+vpn-br          IN A 10.211.10.1
+vpn-br-shared   IN A 192.168.64.9
+remote-client-shared IN A 192.168.64.5
+
+; EXT-SVC and PRINT1 are intentionally omitted until their addresses
+; are taken from the environment passport. Do not copy sample addresses.

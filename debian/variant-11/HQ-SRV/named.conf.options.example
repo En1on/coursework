@@ -1,0 +1,17 @@
+options {
+ directory "/var/cache/bind";
+
+ // hq-srv has two previously reported addresses: LAN and UTM Shared Network.
+ listen-on { 127.0.0.1; 10.111.10.2; 192.168.64.3; };
+ listen-on-v6 { none; };
+
+ recursion yes;
+ allow-query { 10.111.0.0/16; 10.211.110.0/27; 192.168.64.5; };
+ allow-recursion { 10.111.0.0/16; 10.211.110.0/27; 192.168.64.5; };
+ allow-query-cache { 10.111.0.0/16; 10.211.110.0/27; 192.168.64.5; };
+ allow-transfer { none; };
+
+ dnssec-validation auto;
+ auth-nxdomain no;
+ minimal-responses yes;
+};
