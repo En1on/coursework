@@ -2,7 +2,18 @@
 # Default deny; add only verified site-to-site flows.
 flush ruleset
 table inet filter {
- chain input { type filter hook input priority filter; policy drop; iifname lo accept; ct state established,related accept; ip protocol icmp accept; iifname "<FILL_BR_WAN_INTERFACE>" udp dport {500,4500} accept; iifname "<FILL_BR_WAN_INTERFACE>" ip protocol esp accept; }
- chain forward { type filter hook forward priority filter; policy drop; ct state established,related accept; # Confirm 10.211.110.0/27 and add only approved HQ selectors. }
- chain output { type filter hook output priority filter; policy accept; }
+  chain input {
+    type filter hook input priority filter; policy drop;
+    iifname "lo" accept
+    ct state established,related accept
+    ip protocol icmp accept
+    iifname "<FILL_BR_WAN_INTERFACE>" udp dport { 500, 4500 } accept
+    iifname "<FILL_BR_WAN_INTERFACE>" ip protocol esp accept
+  }
+  chain forward {
+    type filter hook forward priority filter; policy drop;
+    ct state established,related accept
+    # Confirm branch client prefix and approved HQ selectors before adding rules.
+  }
+  chain output { type filter hook output priority filter; policy accept; }
 }
