@@ -1,6 +1,7 @@
 Subsystem sftp internal-sftp
 PermitRootLogin no
-AllowGroups course-sftp
+# Do not set a global AllowGroups course-sftp: it would block approved administrators.
+# If AllowGroups is required by local policy, include the actual admin group as well.
 
 Match User <FILL_CONSULTANT_SFTP_USER>
  ChrootDirectory /srv/sftp/consultant
@@ -8,6 +9,12 @@ Match User <FILL_CONSULTANT_SFTP_USER>
  AllowTcpForwarding no
  X11Forwarding no
  PermitTTY no
+ AllowAgentForwarding no
+ PermitTunnel no
+ PermitUserRC no
+ AllowAgentForwarding no
+ PermitTunnel no
+ PermitUserRC no
 
 Match User <FILL_BRANCH_SFTP_USER>
  ChrootDirectory /srv/sftp/branch

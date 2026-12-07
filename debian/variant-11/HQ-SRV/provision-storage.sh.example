@@ -8,7 +8,7 @@ if [ "$(id -u)" -ne 0 ]; then
   exit 1
 fi
 
-for cmd in groupadd getent install setfacl; do
+for cmd in groupadd getent install setfacl usermod; do
   command -v "$cmd" >/dev/null 2>&1 || {
     echo "Required command is missing: $cmd" >&2
     exit 1
