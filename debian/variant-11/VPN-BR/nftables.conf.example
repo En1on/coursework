@@ -1,5 +1,6 @@
 #!/usr/sbin/nft -f
-# Default deny; add only verified site-to-site flows.
+# Host firewall for VPN-BR. Template for variant 11 / P03 / S1.
+# Confirm the WAN interface and BR-R1 route before activation.
 flush ruleset
 table inet filter {
   chain input {
@@ -7,13 +8,22 @@ table inet filter {
     iifname "lo" accept
     ct state established,related accept
     ip protocol icmp accept
-    iifname "<FILL_BR_WAN_INTERFACE>" udp dport { 500, 4500 } accept
-    iifname "<FILL_BR_WAN_INTERFACE>" ip protocol esp accept
+
+    # Only VPN-HQ is the IKE/IPsec peer.
+    ip saddr 192.168.64.8 iifname "<FILL_BR_WAN_INTERFACE>" udp dport { 500, 4500 } accept
+    ip saddr 192.168.64.8 iifname "<FILL_BR_WAN_INTERFACE>" ip protocol esp accept
+
+    # Add SSH management only from the approved admin source prefix.
   }
   chain forward {
     type filter hook forward priority filter; policy drop;
     ct state established,related accept
-    # Confirm branch client prefix and approved HQ selectors before adding rules.
+
+    # Branch users can reach only the required HQ-SRV services through IPsec.
+    ip saddr 10.211.110.0/27 ip daddr 10.111.10.2 udp dport { 53, 123 } accept
+    ip saddr 10.211.110.0/27 ip daddr 10.111.10.2 tcp dport { 22, 53 } accept
+
+    # No SMB, CUPS, management or unrestricted HQ access from the branch.
   }
   chain output { type filter hook output priority filter; policy accept; }
 }

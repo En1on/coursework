@@ -1,5 +1,6 @@
 #!/usr/sbin/nft -f
-# Template only. Confirm interfaces and selectors before activation.
+# Host firewall for VPN-HQ. Template for variant 11 / P03 / S1.
+# Confirm the WAN interface before activation. No NAT is performed here.
 flush ruleset
 table inet filter {
   chain input {
@@ -7,13 +8,25 @@ table inet filter {
     iifname "lo" accept
     ct state established,related accept
     ip protocol icmp accept
-    iifname "<FILL_HQ_WAN_INTERFACE>" udp dport { 500, 4500 } accept
-    iifname "<FILL_HQ_WAN_INTERFACE>" ip protocol esp accept
+
+    # Site-to-site peer VPN-BR and the separate REMOTE client.
+    ip saddr { 192.168.64.9, 192.168.64.5 } iifname "<FILL_HQ_WAN_INTERFACE>" udp dport { 500, 4500 } accept
+    ip saddr { 192.168.64.9, 192.168.64.5 } iifname "<FILL_HQ_WAN_INTERFACE>" ip protocol esp accept
+
+    # Add SSH management only from the approved admin source prefix.
   }
   chain forward {
     type filter hook forward priority filter; policy drop;
     ct state established,related accept
-    # Add only approved HQ-BR selectors and explicitly required flows.
+
+    # BR users: only DNS, NTP and branch SFTP to HQ-SRV.
+    ip saddr 10.211.110.0/27 ip daddr 10.111.10.2 udp dport { 53, 123 } accept
+    ip saddr 10.211.110.0/27 ip daddr 10.111.10.2 tcp dport { 22, 53 } accept
+
+    # External REMOTE client: SFTP only to HQ-SRV; chroot limits it to A.
+    ip saddr 192.168.64.5 ip daddr 10.111.10.2 tcp dport 22 accept
+
+    # No SMB, CUPS, management or unrestricted HQ access from BR/REMOTE.
   }
   chain output { type filter hook output priority filter; policy accept; }
 }
