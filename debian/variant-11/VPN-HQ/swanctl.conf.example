@@ -1,22 +1,28 @@
-# IKEv2 HQ-BR template. Replace every FILL marker from verified design.
+# IKEv2 HQ-BR template. Replace all FILL markers from verified design.
 connections {
- hq-br {
-  version=2
-  local_addrs=<FILL_HQ_WAN_ADDRESS>
-  remote_addrs=<FILL_BR_WAN_ADDRESS>
-  proposals=aes256-sha256-prfsha256-modp2048
-  dpd_delay=30s
-  local { auth=psk; id=<FILL_HQ_IKE_ID> }
-  remote { auth=psk; id=<FILL_BR_IKE_ID> }
-  children {
-   hq-br {
-    local_ts=<FILL_HQ_PROTECTED_PREFIXES>
-    remote_ts=<FILL_BR_PROTECTED_PREFIXES>
-    esp_proposals=aes256-sha256
-    start_action=trap
-    dpd_action=restart
-   }
+  hq-br {
+    version = 2
+    local_addrs = <FILL_HQ_WAN_ADDRESS>
+    remote_addrs = <FILL_BR_WAN_ADDRESS>
+    proposals = aes256-sha256-prfsha256-modp2048
+    dpd_delay = 30s
+    local {
+      auth = psk
+      id = <FILL_HQ_IKE_ID>
+    }
+    remote {
+      auth = psk
+      id = <FILL_BR_IKE_ID>
+    }
+    children {
+      hq-br {
+        local_ts = <FILL_HQ_PROTECTED_PREFIXES>
+        remote_ts = <FILL_BR_PROTECTED_PREFIXES>
+        esp_proposals = aes256-sha256
+        start_action = trap
+        dpd_action = restart
+      }
+    }
   }
- }
 }
 # PSK belongs in a separate root-only secrets file, never in Git.
