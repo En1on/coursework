@@ -1,6 +1,8 @@
+# BR transit interface of the separate Remote-Client-V11 VM.
+# Do not install the default route on this interface; external traffic must use
+# the Shared Network interface (30-shared.network.example).
 [Match]
-Name=<FILL_REMOTE_INTERFACE>
+Name=<FILL_REMOTE_BR_TRANSIT_INTERFACE>
 
 [Network]
-Address=<FILL_REMOTE_CLIENT_ADDRESS/PREFIX>
-Gateway=<FILL_REMOTE_DEFAULT_GATEWAY>
+Address=10.211.10.2/24

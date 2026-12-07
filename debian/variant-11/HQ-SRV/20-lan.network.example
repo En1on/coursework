@@ -1,7 +1,9 @@
+# LAN address reported in prior checks. Keep the default gateway separate:
+# the approved next hop must be taken from the existing network design, not guessed.
 [Match]
 Name=<FILL_SERVER_LAN_INTERFACE>
 
 [Network]
-Address=<FILL_HQ_SRV_ADDRESS/PREFIX>
-Gateway=<FILL_HQ_SRV_GATEWAY>
-DNS=<FILL_INTERNAL_DNS_ADDRESS>
+Address=10.111.10.2/24
+Gateway=<FILL_HQ_SRV_DEFAULT_GATEWAY>
+DNS=127.0.0.1
