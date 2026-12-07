@@ -1,5 +1,7 @@
+# LAN address reported in prior VM checks; /24 matches the previously observed BR transit.
+# Verify the NIC name before installing this template.
 [Match]
 Name=<FILL_BR_LAN_INTERFACE>
 
 [Network]
-Address=<FILL_BR_LAN_ADDRESS/PREFIX>
+Address=10.211.10.1/24

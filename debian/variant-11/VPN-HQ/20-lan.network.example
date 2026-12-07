@@ -1,5 +1,7 @@
+# LAN address reported in prior VM checks; /24 matches the previously observed HQ selector.
+# Verify the NIC name before installing this template.
 [Match]
 Name=<FILL_HQ_LAN_INTERFACE>
 
 [Network]
-Address=<FILL_HQ_LAN_ADDRESS/PREFIX>
+Address=10.111.10.1/24
