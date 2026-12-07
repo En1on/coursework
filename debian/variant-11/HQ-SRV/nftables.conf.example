@@ -1,0 +1,18 @@
+#!/usr/sbin/nft -f
+# Host firewall template. Populate approved source prefixes before activation.
+flush ruleset
+table inet filter {
+  chain input {
+    type filter hook input priority filter; policy drop;
+    iifname "lo" accept
+    ct state established,related accept
+    ip protocol icmp accept
+    # Add DNS UDP/TCP 53 only from approved resolver clients.
+    # Add SFTP TCP 22 only from the consultant and branch source prefixes.
+    # Add SMB TCP 445 only from approved HQ client VLANs, never Guest/WAN.
+    # Add NTP UDP 123, CUPS TCP 631, SNMP UDP 161 and syslog TCP/UDP 514
+    # only from their individually approved source prefixes.
+  }
+  chain forward { type filter hook forward priority filter; policy drop; }
+  chain output { type filter hook output priority filter; policy accept; }
+}
