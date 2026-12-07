@@ -1,20 +1,34 @@
-# Consultant endpoint profile; verify this VM is actually the external REMOTE.
+# Separate IKEv2 consultant endpoint for variant 11 / P03 / S1.
+# The VM has BR transit 10.211.10.2 and UTM Shared Network 192.168.64.5.
+# The external IKEv2 session must bind to Shared Network, not BR transit.
 connections {
- consultant-to-hq {
-  version=2
-  local_addrs=%any
-  remote_addrs=<FILL_HQ_PUBLIC_VPN_ADDRESS>
-  proposals=aes256-sha256-prfsha256-modp2048
-  local { auth=pubkey; certs=consultant-client-cert.pem; id=<FILL_CONSULTANT_IKE_ID> }
-  remote { auth=pubkey; id=<FILL_HQ_IKE_ID> }
-  children {
-   consultant-files-a {
-    local_ts=dynamic
-    remote_ts=<FILL_CONSULTANT_ALLOWED_A_ENDPOINT>
-    esp_proposals=aes256-sha256
-    start_action=start
-   }
+  consultant-to-hq {
+    version = 2
+    local_addrs = 192.168.64.5
+    remote_addrs = 192.168.64.8
+    unique = replace
+    proposals = aes256-sha256-prfsha256-modp2048
+    dpd_delay = 30s
+    local {
+      auth = pubkey
+      certs = consultant-client-cert.pem
+      id = <FILL_CONSULTANT_IKE_ID>
+    }
+    remote {
+      auth = pubkey
+      id = <FILL_HQ_IKE_ID>
+    }
+    children {
+      consultant-files-a {
+        local_ts = dynamic
+        remote_ts = 10.111.10.2/32
+        esp_proposals = aes256-sha256
+        start_action = start
+        dpd_action = restart
+      }
+    }
   }
- }
 }
-# Keep private key/certificates outside Git. This is separate from site-to-site HQ-BR.
+
+# Private key/certificates remain on the VM. The SFTP chroot limits the
+# account to A; the IPsec selector limits the tunnel to hq-srv only.

@@ -1,9 +1,12 @@
-# IKEv2 HQ-BR template. Replace all FILL markers from verified design.
+# Projected IKEv2 profiles for variant 11 / P03 / S1.
+# Do not deploy until the BR-R1 route to 10.211.110.0/27 is installed
+# and the existing tunnel configuration has been backed up.
 connections {
   hq-br {
     version = 2
-    local_addrs = <FILL_HQ_WAN_ADDRESS>
-    remote_addrs = <FILL_BR_WAN_ADDRESS>
+    local_addrs = 192.168.64.8
+    remote_addrs = 192.168.64.9
+    unique = replace
     proposals = aes256-sha256-prfsha256-modp2048
     dpd_delay = 30s
     local {
@@ -16,13 +19,44 @@ connections {
     }
     children {
       hq-br {
-        local_ts = <FILL_HQ_PROTECTED_PREFIXES>
-        remote_ts = <FILL_BR_PROTECTED_PREFIXES>
+        local_ts = 10.111.10.0/24
+        remote_ts = 10.211.110.0/27
         esp_proposals = aes256-sha256
         start_action = trap
         dpd_action = restart
       }
     }
   }
+
+  # Separate external consultant endpoint. Remote-Client-V11 uses
+  # UTM Shared Network 192.168.64.5; its BR transit interface is not used.
+  consultant-remote {
+    version = 2
+    local_addrs = 192.168.64.8
+    remote_addrs = 192.168.64.5
+    unique = replace
+    proposals = aes256-sha256-prfsha256-modp2048
+    dpd_delay = 30s
+    local {
+      auth = pubkey
+      certs = hq-vpn-cert.pem
+      id = <FILL_HQ_IKE_ID>
+    }
+    remote {
+      auth = pubkey
+      id = <FILL_CONSULTANT_IKE_ID>
+    }
+    children {
+      consultant-files-a {
+        local_ts = 10.111.10.2/32
+        remote_ts = dynamic
+        esp_proposals = aes256-sha256
+        start_action = none
+        dpd_action = clear
+      }
+    }
+  }
 }
-# PSK belongs in a separate root-only secrets file, never in Git.
+
+# Site-to-site PSK and certificate private keys stay in root-only local files.
+# Never commit credentials or private keys to Git.

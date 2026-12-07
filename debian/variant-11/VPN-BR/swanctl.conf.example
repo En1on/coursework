@@ -1,9 +1,12 @@
-# Peer profile must mirror HQ configuration with opposite selectors.
+# Peer profile for the projected HQ-BR design, variant 11 / P03 / S1.
+# BR user VLAN is behind BR-R1; route 10.211.110.0/27 via 10.211.10.3
+# must exist before this CHILD_SA is activated.
 connections {
   hq-br {
     version = 2
-    local_addrs = <FILL_BR_WAN_ADDRESS>
-    remote_addrs = <FILL_HQ_WAN_ADDRESS>
+    local_addrs = 192.168.64.9
+    remote_addrs = 192.168.64.8
+    unique = replace
     proposals = aes256-sha256-prfsha256-modp2048
     dpd_delay = 30s
     local {
@@ -16,8 +19,8 @@ connections {
     }
     children {
       hq-br {
-        local_ts = <FILL_BR_PROTECTED_PREFIXES>
-        remote_ts = <FILL_HQ_PROTECTED_PREFIXES>
+        local_ts = 10.211.110.0/27
+        remote_ts = 10.111.10.0/24
         esp_proposals = aes256-sha256
         start_action = trap
         dpd_action = restart
@@ -25,4 +28,5 @@ connections {
     }
   }
 }
-# Keep the PSK outside Git in a root-only file.
+
+# Keep the PSK outside Git in a root-only secrets file.
